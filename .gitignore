@@ -1,0 +1,9 @@
+/build/
+__pycache__/
+*.py[cod]
+*.aux
+*.brf
+*.log
+*.out
+*.toc
+*.synctex.gz

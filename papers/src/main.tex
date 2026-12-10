@@ -1,0 +1,521 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1.15in,vmargin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!35!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Pic}{\operatorname{Pic}}
+\title[Transverse growth of Siu-type metrics]{Transverse growth of Siu-type metrics on a ruled surface}
+\author[Zhijian Chen]{Zhijian Chen}
+\address{Institute of Mathematics, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing 100190, China}
+\email{chenzhijian@amss.ac.cn}
+\hypersetup{pdfauthor={Zhijian Chen}}
+\date{}
+\subjclass[2020]{Primary 32U05; Secondary 14C20, 32J25}
+\keywords{Siu-type metric, multiplier ideal, complete linear series, elliptic ruled surface, discrete Laplace transform}
+\begin{document}
+\begin{abstract}
+We study Siu-type weights formed from orthonormal bases of the full spaces $H^0(X,L^m)$ for a big and nef line bundle on a ruled surface over an elliptic curve. Let $t=-\log|w|^2$, where $w$ cuts out the fixed section. Among the powers $0<\alpha<1$, varying the coefficients gives a weight equal to $-t^\alpha+O(1)$ precisely for $\alpha\le 2/3$. For $2/3<\alpha<1$ explicit coefficients give error $O(t^{3\alpha-2})$, and every admissible choice has absolute error at least $c_\alpha t^{3\alpha-2}$ along a sequence on each fiber. All these weights have trivial multiplier ideals at every positive exponent.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Siu constructed singular metrics on a canonical bundle by summing
+positive multiples of roots of pluricanonical sections
+\cite[pp.~668--669]{Siu}. We use the following normalization for a big
+line bundle $L$ on a smooth projective variety $X$. Fix a smooth
+Hermitian metric $h$ on $L$ and a smooth positive volume form $d\mu$.
+In each $H^0(X,L^m)$ take an orthonormal basis $(s_{m,k})$ for
+$\|s\|_m^2=\int_X |s|_{h^m}^2d\mu$. Write
+\[
+ B_m(x)=\sum_k |s_{m,k}(x)|_{h^m}^2,\qquad
+ \Phi_a(x)=\log\sum_{m\ge1} a_m B_m(x)^{1/m}.
+\]
+The coefficients are positive and summable, and we put $\log0=-\infty$.
+By Cauchy--Schwarz in the chosen basis,
+\[
+ B_m(x)=\sup_{\|s\|_m\le1}|s(x)|_{h^m}^2 .
+\]
+Indeed the supremum is the squared norm of evaluation at $x$.
+Thus $B_m$ depends only on $h$ and $d\mu$. In a frame $e$ with
+$|e|_h^2=e^{-\varphi_h}$, write $s_{m,k}=f_{m,k}e^{\otimes m}$.
+The local weight of the metric $h\,e^{-\Phi_a}$ is
+\begin{equation}\label{eq:frame}
+ \varphi_a=\varphi_h+\Phi_a
+ =\log\sum_{m\ge1}a_m\Big(\sum_k |f_{m,k}|^2\Big)^{1/m}.
+\end{equation}
+Siu places the root on each individual summand before summing over
+the basis. Formula~\eqref{eq:frame} takes the root of the squared
+Hilbert norm in each degree. All coefficient estimates below refer
+to this formula with every positive degree included.
+We call two weights equivalent if locally
+$\varphi\le\psi+C$ and $\psi\le\varphi+C$ for a finite constant $C$.
+
+For a big line bundle, Boucksom, Eyssidieux, Guedj and Zeriahi
+proved that the Siu weight they construct in factorial degrees has
+minimal singularities precisely when the section ring is finitely
+generated \cite[Proposition~6.5]{BEGZ}. Kim proved that for a
+non-finitely generated section ring of a big line bundle on a smooth
+projective variety, one can choose infinitely many inequivalent Siu
+weights with identical multiplier ideals at every positive exponent
+\cite[Theorem~1.1]{Kim}. In particular, the multiplier ideals need
+not determine the singularity type. Kim gave the local model
+$\log\sum_m a_m|w|^{2/m}$ \cite[Example~3.3]{Kim}. In Zariski's
+blow-up of the plane at twelve points of a cubic, the strict transform
+of the cubic occurs once in every positive degree
+\cite[\S2.3.A]{Lazarsfeld}. Kim explained how this gives a polar
+curve with zero Lelong numbers \cite[\S4]{Kim}, and Koike constructed
+a smooth semipositive metric on the underlying bundle
+\cite[Theorem~1.1]{Koike}.
+
+Let $E$ be an elliptic curve, $A$ a line bundle of degree $d\ge2$
+on $E$, and $P\in\Pic^0(E)$ a nontorsion line bundle. We use the
+projective bundle of one-dimensional quotients and set
+\[
+ p:X=\PP_E(\OO_E\oplus A)\longrightarrow E,\qquad
+ L=\OO_X(1)\otimes p^*P .
+\]
+Let $D$ be the section defined by the quotient to $\OO_E$. Give
+$\OO_X(D)$ any smooth metric and let $t=-\log|s_D|^2$ near $D$,
+where $s_D$ is its canonical section. In a local defining coordinate
+$w$, one has $t=-\log|w|^2+O(1)$.
+Tensoring the defining bundle by $P$ identifies $(X,L)$ with the
+tautological bundle on $\PP_E(P\oplus(A\otimes P))$. This is
+the ruled-surface construction in \cite[Example~2.3.3]{Lazarsfeld}.
+We ask which powers of $t$ can be realized by varying only $a$.
+
+\begin{theorem}\label{th:main}
+For each $0<\alpha<1$ there is a positive summable sequence
+$a=a(\alpha)$ such that, for every fixed choice of smooth $L^2$ data,
+\begin{equation}\label{eq:upper}
+ \Phi_a(x)=-t(x)^\alpha+O\bigl(1+t(x)^{3\alpha-2}\bigr)
+ \qquad(x\in X\setminus D,\ x\to D)
+\end{equation}
+uniformly along $D$. If $2/3<\alpha<1$, there is a number
+$c_\alpha>0$ such that for
+any fixed smooth $L^2$ data, any positive summable sequence $a$,
+and every $b\in E$, writing $x_b$ for the point of $D$ over $b$,
+one has
+\begin{equation}\label{eq:lower}
+ \limsup_{\substack{x\in p^{-1}(b)\setminus D\\x\to x_b}}
+ \frac{|\Phi_a(x)+t(x)^\alpha|}{t(x)^{3\alpha-2}}\ge c_\alpha .
+\end{equation}
+Thus a bounded error is possible precisely for $0<\alpha\le 2/3$.
+\end{theorem}
+
+In particular, one obtains a continuum of inequivalent Siu weights
+with the same polar curve and the same multiplier ideals at every
+positive exponent. Indeed, the error in \eqref{eq:upper} is
+$o(t^\alpha)$ for each $\alpha<1$, so the difference between the weights
+for any two distinct exponents is unbounded in every fiber.
+For example, $a_m=m^{-1/2}e^{-m/4}$ gives
+$\Phi_a=-\sqrt t+O(1)$. For the power $t^{3/4}$ one can attain
+error $O(t^{1/4})$ by taking $a_m=e^{-27m^3/256}$.
+
+The fixed divisor determines the vanishing order in each degree.
+To sum over the degrees we need bounds for
+$B_m^{1/m}/|s_D|^{2/m}$ which are independent of $m$. We obtain
+these bounds by integrating the monomials on the projective-line
+fibers. They reduce \eqref{eq:frame}, up to a bounded function, to
+the logarithm of a Laplace transform supported on the reciprocal
+integers. For explicit coefficients the relevant minimum is
+quadratic. The spacing of the integers compared with the width
+of this minimum gives the transition at $\alpha=2/3$.
+Masoero studied precisely this change of regimes for lattice sums
+with a prescribed phase and amplitude \cite[Theorem~1]{Masoero}.
+The converse in \eqref{eq:lower} allows arbitrary positive coefficients.
+Its proof compares three values of the transform when the tangent
+slope to $t^\alpha$ is halfway between consecutive reciprocals.
+There is a related half-integer slope argument for the maximum
+modulus of an entire function in Clunie and K\H{o}v\'ari
+\cite[Theorem~3]{CK}, where the exponents are nonnegative integers
+and the target has long intervals of constant logarithmic slope.
+
+\section{Uniform estimates for the complete linear series}
+
+Equip $A$ with a metric of positive translation-invariant curvature,
+$P$ with a flat metric and $\OO_E$ with the constant metric. For
+$A$ the required metric is obtained from any smooth metric by
+solving the Poisson equation for the difference of its curvature
+and the invariant form of the same integral. Give $\OO_X(1)$ the
+quotient metric and $L$ the induced tensor product metric $h_0$.
+For example, if a frame $e$ of $A$ has squared norm $e^{-\psi}$,
+then at a quotient $q$ with $q(1)\ne0$ put $w=q(e)/q(1)$.
+The pullback of the dual frame $q(1)^*$ has squared norm
+$1+|w|^2e^\psi$. Hence the quotient weight is
+$\log(1+|w|^2e^\psi)$, which is plurisubharmonic since $\psi$ is.
+On the other chart, in the frame $q(e)$ the weight is
+$\log(|q(1)/q(e)|^2+e^\psi)$. This also gives a smooth
+plurisubharmonic weight, so $h_0$ is semipositive.
+At a quotient $q:\OO_b\oplus A_b\to Q$ let
+\[
+ U(q)=\|q|_{\OO_b}\|,\qquad V(q)=\|q|_{A_b}\|.
+\]
+Here $Q$ has the quotient norm, so $U^2+V^2=1$. The homomorphism
+$p^*A\to\OO_X(1)$ cuts out $D$ with multiplicity one, and $V$
+is its norm. In the rest of the proof we use $t=-\log V^2$.
+Changing the smooth norm changes $t$ by a bounded amount and
+hence changes $t^\alpha$ by $o(1)$.
+
+\begin{proposition}\label{prop:series}
+The bundle $L$ is big and nef, and the base ideal of $|mL|$ is
+$\OO_X(-D)$ for every $m\ge1$. For any fixed smooth $L^2$ data
+there are $c,C>0$ such that
+\begin{equation}\label{eq:uniform}
+ B_m^{1/m}\le C\quad\text{on }X,\qquad
+ cV^{2/m}\le B_m^{1/m}\le CV^{2/m}\quad\text{on }\{U\ge1/2\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The projective bundle formula gives
+\[
+ p_*L^m=\bigoplus_{j=0}^m A^j\otimes P^m .
+\]
+The $j=0$ summand is $P^m$ and has no sections. For a line bundle
+$M$ of degree at least two on $E$, Riemann--Roch gives
+$h^0(M)-h^0(M(-b))=1$ at every $b\in E$. This proves that
+each summand with $j\ge1$ is globally generated. In homogeneous
+fiber coordinates $[u:v]$ coming from local holomorphic frames,
+the term associated to $\sigma\in H^0(E,A^j\otimes P^m)$
+evaluates as $u^{m-j}v^j\sigma(b)$ in these frames. Near $D$ we
+can take $u\ne0$ and use $v/u$ as a local defining coordinate.
+Every term is divisible by $v/u$, and some term with $j=1$ has
+a unit as its remaining factor at the given point. Off $D$ the
+$j=m$ terms have no common zero. Further,
+$h^0(X,L^m)=d\,m(m+1)/2$, so $L$ is big. Its smooth semipositive
+metric gives nefness. The section ring is not finitely generated:
+if it were generated in positive degrees at most $N$, every
+degree-$m$ monomial in those generators would vanish along $D$ to
+order at least $\lceil m/N\rceil$.
+
+Take Haar probability measure on $E$ and normalized Fubini--Study
+measure in each fiber for the quotient metric. Integration first
+on the fibers and then on $E$ defines a smooth positive volume on
+$X$. Write $K_{j,m}$ for the squared evaluation norm on
+$H^0(E,A^j\otimes P^m)$ with these base data. For a base section
+$\sigma$ let $\widehat{\sigma}$ denote its image in $H^0(X,L^m)$.
+If $q\in p^{-1}(b)$, its pointwise squared norm is
+\[
+  |\widehat{\sigma}(q)|^2_{h_0^m}
+  =U(q)^{2(m-j)}V(q)^{2j}|\sigma(b)|^2 .
+\]
+Different values of $j$ are orthogonal because rotation of the
+$A_b$ coordinate acts with character $e^{ij\vartheta}$ on the
+$j$th summand and preserves Fubini--Study measure. Choose unitary
+frames at $b$. In the associated affine chart on the fiber,
+$s=V^2=|z|^2/(1+|z|^2)$ and the measure is
+$\pi^{-1}(1+|z|^2)^{-2}d\mathrm{area}(z)$. Angular integration
+therefore gives measure $ds$ on $[0,1]$. The squared $L^2$ norm
+of $\widehat{\sigma}$ is the squared base norm of $\sigma$ times
+\[
+ \int_0^1 (1-s)^{m-j}s^j\,ds=
+ \frac{1}{(m+1)\binom mj}.
+\]
+Thus an orthonormal basis on $X$ is obtained by multiplying the
+images of the base orthonormal sections in degree $j$ by
+$\sqrt{(m+1)\binom mj}$. Summing their squared pointwise norms gives
+\begin{equation}\label{eq:modes}
+ B_m=(m+1)\sum_{j=1}^m \binom mj
+ U^{2(m-j)}V^{2j}K_{j,m}\circ p .
+\end{equation}
+
+There are constants $c_0>0$ and $C_0\ge1$, independent of $m,j$,
+with $K_{1,m}\ge c_0$ and $K_{j,m}\le C_0^j$ for $j\ge1$.
+For the first assertion, $A\otimes P^m$ is isomorphic to a
+translate of $A$: under $E\simeq\Pic^0(E)$ the homomorphism
+$b\mapsto T_b^*A\otimes A^{-1}$ is multiplication by $\pm d$.
+The metrics have equal curvature, so the isomorphism is an
+isometry after scalar rescaling. Haar measure is invariant.
+The density for $A$ has a strictly positive minimum because $A$
+is globally generated. For the upper bound take discs
+$W'\Subset W\Subset E$ in a finite trivializing cover. Use a
+frame of $A$ of bounded weight $\psi$ on $W$, and a flat unitary
+frame of $P$ there. For a section $\sigma$ with holomorphic
+coefficient $f$ in the induced frame, the submean inequality
+on discs of fixed radius about $b\in W'$ gives
+\[
+ |\sigma(b)|^2=|f(b)|^2 e^{-j\psi(b)}
+ \le C e^{j(\sup_W\psi-\inf_W\psi)}\|\sigma\|_{L^2(E)}^2.
+\]
+Here the Haar measure is uniformly comparable with coordinate
+area on these discs. The bound is independent of $m$ since the
+frame of $P^m$ is unitary. Taking the supremum in $\sigma$ and
+the maximum over the finite cover proves $K_{j,m}\le C_0^j$.
+
+In \eqref{eq:modes}, $V^{2j}\le V^2$ for $j\ge1$.
+It follows that $B_m\le(m+1)(1+C_0)^m V^2$. On $\{U\ge1/2\}$
+the first summand alone is at least
+$(m+1)m\,4^{1-m}c_0V^2$. Taking $m$th roots proves
+\eqref{eq:uniform}, including $m=1$ where \eqref{eq:modes} reads
+$B_1=2V^2K_{1,1}\circ p$.
+
+For arbitrary smooth data write $h=e^{-\rho}h_0$ and
+$d\mu=e^\eta d\mu_0$ relative to the data just used. For
+nonzero $s\in H^0(X,L^m)$,
+\[
+ \frac{|s(x)|^2_{h^m}}{\int_X |s|^2_{h^m}d\mu}
+ =\frac{e^{-m\rho(x)}|s(x)|^2_{h_0^m}}
+        {\int_X e^{-m\rho+\eta}|s|^2_{h_0^m}d\mu_0}.
+\]
+Let $K_m=m(\sup_X\rho-\inf_X\rho)+\|\eta\|_\infty$. The
+quotient lies between $e^{-K_m}$ and $e^{K_m}$ times the
+corresponding quotient for $h_0,d\mu_0$. Taking the supremum
+over $s$ and the $m$th root changes each constant in
+\eqref{eq:uniform} by a factor bounded independently of $m$.
+\end{proof}
+
+\begin{corollary}\label{cor:model}
+For every positive summable sequence $a$, set
+$F_a(t)=\sum_{m\ge1}a_m e^{-t/m}$. Uniformly near $D$ one has
+\begin{equation}\label{eq:model}
+ \Phi_a=\log F_a(t)+O(1).
+\end{equation}
+The associated Siu weight has polar set $D$ and
+$\J(c\varphi_a)=\OO_X$ for all $c>0$. Here $\J(c\varphi_a)$
+consists of germs $f$ such that $|f|^2e^{-c\varphi_a}$ is locally
+integrable.
+\end{corollary}
+
+\begin{proof}
+The upper bound on $X$ in Proposition~\ref{prop:series} gives
+uniform convergence of the sum defining $e^{\Phi_a}$. Its limit
+is continuous, vanishes on $D$, and is strictly positive off
+$D$, where already $B_1$ is positive. In a holomorphic frame
+put $\psi_m=m^{-1}\log\sum_k |f_{m,k}|^2$. Each $\psi_m$ is
+plurisubharmonic. Convexity and coordinatewise monotonicity of
+$(y_1,\ldots,y_N)\mapsto\log\sum_{m=1}^N a_m e^{y_m}$ show
+that the corresponding partial weight is plurisubharmonic
+(first replace $-\infty$ values using $\max(\psi_m,-j)$, then
+let $j\to\infty$). The partial weights increase to
+$\varphi_h+\Phi_a$, which is upper semicontinuous since
+$e^{\Phi_a}$ is continuous. Their limit is plurisubharmonic.
+On $\{U\ge1/2\}\setminus D$, multiply the two inequalities
+in \eqref{eq:uniform} by $a_m$ and sum. This gives
+\[
+ cF_a(t)\ \le\ e^{\Phi_a}\ \le\ CF_a(t),
+ \qquad V^{2/m}=e^{-t/m}.
+\]
+The error in \eqref{eq:model} is therefore bounded independently of $a$.
+Conversely, convergence of this series at even one point with
+$U>1/2$ and $V>0$ forces $\sum_m a_m<\infty$, since there
+$B_m^{1/m}\ge cV^2$.
+For an exponent $\gamma>0$ choose an integer $m>\gamma$. The
+single term of degree $m$ gives $e^{-\gamma\Phi_a}\le C_{m,a}
+V^{-2\gamma/m}$ near $D$. In a transverse disc the integral
+is bounded by a constant times $\int_0^\epsilon r^{1-2\gamma/m}\,dr$.
+The local smooth term $\varphi_h$ is bounded, so the constant
+function $1$ belongs to $\J(\gamma\varphi_a)$ at every point of $D$.
+Off $D$ the weight is locally bounded.
+\end{proof}
+
+This calculation also illustrates the comparison of Demailly, Ein
+and Lazarsfeld \cite[Theorem~1.11]{DEL}. For a big and nef bundle
+their theorem gives $\J_+(h_{\min})\subseteq\J(\|L\|)\subseteq
+\J(h_{\min})$, where $\J_+$ denotes the stabilized ideal obtained
+by slightly increasing the weight and $h_{\min}$ is a metric with
+minimal singularities. Strong openness identifies the two outside
+ideals \cite{GZ}. In our example $h_0$ has minimal singularities:
+for any semipositive weight $\varphi$, the difference
+$\varphi-\varphi_{h_0}$ is globally defined and upper
+semicontinuous, hence bounded above on compact $X$. On the
+algebraic side, for $m>\gamma$ the base ideal $\OO_X(-D)$ contributes
+$\OO_X(-\lfloor(\gamma/m)D\rfloor)=\OO_X$ to the asymptotic ideal
+$\J(\gamma\|L\|)$. Hence $\J(\gamma\|L\|)=\J(\gamma\varphi_a)
+=\OO_X$ for all $\gamma>0$ and all positive summable sequences $a$,
+including those giving distinct singularity types in Theorem~\ref{th:main}.
+
+\section{Approximation on the reciprocal integers}
+
+Fix $0<\alpha<1$. A term $a_m e^{-t/m}$ with
+$a_m=e^{-b m^p}$ has negative logarithm $bm^p+t/m$.
+For a given slope $1/m$ the tangent line to $t^\alpha$ has
+intercept $\sup_{v>0}(v^\alpha-v/m)$.
+The critical point is $v=(\alpha m)^{1/(1-\alpha)}$, which gives
+\[
+ \sup_{v>0}(v^\alpha-v/m)=b m^p,\qquad
+ p=\frac{\alpha}{1-\alpha},\qquad b=(1-\alpha)\alpha^p .
+\]
+The function
+$f_t(s)=bs^p+t/s$ on $(0,\infty)$ attains its minimum at
+$x=(t/(bp))^{1/(p+1)}$ and $f_t(x)=t^\alpha$. With
+$G(y)=y^p+p/y-(p+1)$ we have the exact identity
+\begin{equation}\label{eq:phase}
+ f_t(m)-t^\alpha= b x^p G(m/x).
+\end{equation}
+The derivative $G'(y)=py^{-2}(y^{p+1}-1)$ changes sign only at
+$1$, and $G''(1)=p(p+1)>0$. Thus $G(y)\asymp(y-1)^2$ on
+$[1/2,2]$. Also $G\ge c_p>0$ on $(0,1/2]$ and
+$G(y)\ge c_p y^p$ on $[2,\infty)$.
+
+Formula~\eqref{eq:phase} makes the relation with
+\cite[Theorem~1]{Masoero} explicit. With $N=x^p$, the phase parameter
+is $N$ and the points $m/x$ are spaced by $N^{-1/p}$. A quadratic
+minimum has width $N^{-1/2}$ in the variable $m/x$.
+Thus the spacing is smaller in order than the width when
+$1/p>1/2$, or equivalently $\alpha<2/3$. At equality the spacing
+and width have the same order. In this case a sum of Gaussians
+over the integer lattice gives a bounded positive periodic factor
+in Masoero's formula. The following estimates for the logarithm
+also apply when the spacing exceeds the width, that is, when
+$1/p<1/2$.
+
+\begin{lemma}\label{lem:upper}
+With $a_m=m^{\min(p/2-1,0)} e^{-b m^p}$ one has
+\[
+ \log F_a(t)=-t^\alpha+O\bigl(1+t^{3\alpha-2}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The coefficients are positive and summable for every $p>0$. Write
+$W=x^{1-p/2}$ and take $x$ sufficiently large. Multiplying the
+quadratic bounds for $G(m/x)$ by $bx^p$ gives constants $c,C>0$,
+depending only on $\alpha$, such that for $x/2\le m\le2x$,
+\[
+ c(m-x)^2/W^2\le f_t(m)-t^\alpha\le C(m-x)^2/W^2 .
+\]
+In the same range
+$m^{\min(p/2-1,0)}\asymp1/\max(1,W)$.
+In $e^{t^\alpha}F_a(t)$ the sum over $m<x/2$ is at most
+$x e^{-c x^p}$ by \eqref{eq:phase}. The sum over $m>2x$ is
+bounded by $\sum_{m>2x}e^{-c m^p}$. For the remaining terms group the
+integers by $k\le|m-x|<k+1$. Each group has at most four
+members, and $\sum_{k\ge0} e^{-c k^2/W^2}\le
+1+\int_0^\infty e^{-c s^2/W^2}\,ds$. This gives
+$e^{t^\alpha}F_a(t)\le C$ uniformly in $t$.
+
+If $p\le2$ then $W\ge1$ and $W=o(x)$. There are at least
+$cW$ integers with $|m-x|\le W$, each contributing at least
+$c'/W$. This includes the endpoint $p=2$, where $W=1$.
+If $p>2$, then $W<1$. An integer nearest to $x$ lies within
+distance $1/2$ and contributes at least $\exp(-C/(4W^2))$.
+Taking logarithms gives $-C(1+W^{-2})\le\log F_a(t)+t^\alpha
+\le C$. Now $x^{p+1}=t/(bp)$ and
+$(p-2)/(p+1)=3\alpha-2$, so $W^{-2}\asymp t^{3\alpha-2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:gap}
+Let $2/3<\alpha<1$ and let $a$ be any positive summable sequence.
+There is $c_\alpha>0$, independent of $a$, such that
+\[
+ \limsup_{t\to\infty}
+ \frac{|\log F_a(t)+t^\alpha|}{t^{3\alpha-2}}\ge c_\alpha .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $g(t)=t^\alpha$ and $R(t)=\log F_a(t)+g(t)$.
+Choose $t=t_n$ so that
+\[
+ g'(t)=u_n=\tfrac12(1/n+1/(n+1)),\qquad
+ \delta_n=\tfrac12(1/n-1/(n+1)).
+\]
+Then $t_n=(\alpha/u_n)^{1/(1-\alpha)}\to\infty$. The distance
+from $u_n$ to the set of reciprocals is exactly $\delta_n$.
+Since $\delta_n/u_n^2=2n(n+1)/(2n+1)^2\to1/2$, we have
+$\delta_n\ge c_0 t^{2\alpha-2}$ for all large $n$, where $c_0$
+depends only on $\alpha$.
+Give each point $\lambda=1/m$ mass $a_m e^{-t/m}/F_a(t)$.
+These masses form a probability measure, and every point of
+its support has distance at least $\delta_n$ from $u_n$.
+For $0<h<t/2$ its expectation therefore satisfies
+\begin{align*}
+ \tfrac12 e^{h\delta_n}
+ &\le {\mathbb E}_t\cosh\bigl(h(\lambda-u_n)\bigr)\\
+ &=\frac{e^{-hu_n}F_a(t-h)+e^{hu_n}F_a(t+h)}
+         {2F_a(t)} .
+\end{align*}
+Since $g'(t)=u_n$ and $h<t/2$, Taylor's theorem gives
+\[
+ |g(t\pm h)-g(t)\mp hu_n|\le C_\alpha t^{\alpha-2}h^2 .
+\]
+Let $M$ be the largest of $|R(t-h)|$, $|R(t)|$ and $|R(t+h)|$.
+For the term with $t+h$ we obtain
+\[
+ \log\frac{e^{hu_n}F_a(t+h)}{F_a(t)}
+ =hu_n+g(t)-g(t+h)+R(t+h)-R(t)
+ \le C_\alpha t^{\alpha-2}h^2+2M .
+\]
+The estimate with $-h$ is identical. Substitution gives
+\[
+ 2M\ge h\delta_n-C_\alpha t^{\alpha-2}h^2-\log 2.
+\]
+Take $h=\varepsilon t^\alpha$ with
+$0<\varepsilon<c_0/(2C_\alpha)$. Since $\alpha<1$, this choice
+gives $h<t/2$ for all sufficiently large $n$. The gap term is at least
+$c_0\varepsilon t^{3\alpha-2}$, and the Taylor remainder is at most
+$C_\alpha\varepsilon^2t^{3\alpha-2}$. Consequently
+$2M\ge (c_0\varepsilon/2)t^{3\alpha-2}-\log 2$.
+For each sufficiently large $n$ select a point $T_n$ of
+$\{t_n-h,t_n,t_n+h\}$ at which $|R|=M$. Then $T_n/t_n\to1$
+and $3\alpha-2>0$. Dividing by $T_n^{3\alpha-2}$ gives the
+claimed positive lower bound, with a constant depending only
+on $\alpha$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The sequence in Lemma~\ref{lem:upper} depends only on $\alpha$.
+Corollary~\ref{cor:model} gives \eqref{eq:upper} for every fixed
+choice of the smooth data. For \eqref{eq:lower}, choose the sequence
+$T_n$ from Lemma~\ref{lem:gap} for the given $a$. On a fixed fiber,
+in the unitary affine coordinate used in Proposition~\ref{prop:series},
+take $|z_n|^2=e^{-T_n}/(1-e^{-T_n})$. Then
+$-\log V(z_n)^2=T_n$ and $z_n\to0$. The bounded discrepancy in
+\eqref{eq:model}, divided by $T_n^{3\alpha-2}$, tends to zero.
+Finally, replacing the defining norm changes $T_n$ by $O(1)$.
+The mean value theorem gives $(T_n+O(1))^\alpha-T_n^\alpha=o(1)$,
+and $(T_n+O(1))^{3\alpha-2}/T_n^{3\alpha-2}\to1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BEGZ}
+S.~Boucksom, P.~Eyssidieux, V.~Guedj and A.~Zeriahi,
+\emph{Monge--Amp\`ere equations in big cohomology classes},
+Acta Math. \textbf{205} (2010), 199--262.
+\href{https://doi.org/10.1007/s11511-010-0054-7}{doi:10.1007/s11511-010-0054-7}.
+\bibitem{CK}
+J.~Clunie and T.~K\H{o}v\'ari, \emph{On integral functions having
+prescribed asymptotic growth. II}, Canad. J. Math. \textbf{20}
+(1968), 7--20.
+\href{https://doi.org/10.4153/CJM-1968-002-1}{doi:10.4153/CJM-1968-002-1}.
+\bibitem{DEL}
+J.-P.~Demailly, L.~Ein and R.~Lazarsfeld, \emph{A subadditivity
+property of multiplier ideals}, Michigan Math. J. \textbf{48}
+(2000), 137--156.
+\href{https://doi.org/10.1307/mmj/1030132712}{doi:10.1307/mmj/1030132712}.
+\bibitem{GZ}
+Q.~Guan and X.~Zhou, \emph{A proof of Demailly's strong openness
+conjecture}, Ann. of Math. (2) \textbf{182} (2015), 605--616.
+\href{https://doi.org/10.4007/annals.2015.182.2.5}{doi:10.4007/annals.2015.182.2.5}.
+\bibitem{Kim}
+D.~Kim, \emph{Equivalence of plurisubharmonic singularities and Siu-type metrics},
+Monatsh. Math. \textbf{178} (2015), 85--95.
+\href{https://doi.org/10.1007/s00605-015-0742-7}{doi:10.1007/s00605-015-0742-7}.
+\bibitem{Koike}
+T.~Koike, \emph{On minimal singular metrics of certain class of line
+bundles whose section ring is not finitely generated},
+Ann. Inst. Fourier (Grenoble) \textbf{65} (2015), 1953--1967.
+\href{https://doi.org/10.5802/aif.2978}{doi:10.5802/aif.2978}.
+\bibitem{Lazarsfeld}
+R.~Lazarsfeld, \emph{Positivity in algebraic geometry I},
+Ergeb. Math. Grenzgeb. (3), vol.~48, Springer, Berlin, 2004.
+\href{https://doi.org/10.1007/978-3-642-18808-4}{doi:10.1007/978-3-642-18808-4}.
+\bibitem{Masoero}
+D.~Masoero, \emph{A Laplace's method for series and the semiclassical analysis of epidemiological models},
+\href{https://arxiv.org/abs/1403.5532}{arXiv:1403.5532}.
+\bibitem{Siu}
+Y.-T.~Siu, \emph{Invariance of plurigenera}, Invent. Math.
+\textbf{134} (1998), 661--673.
+\href{https://arxiv.org/abs/alg-geom/9712016}{arXiv:alg-geom/9712016}.
+\end{thebibliography}
+\end{document}
